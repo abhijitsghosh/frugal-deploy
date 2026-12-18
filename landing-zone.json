@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.46.1.21595",
-      "templateHash": "12330432368468643953"
+      "version": "0.43.8.12551",
+      "templateHash": "8377763836560718859"
     }
   },
   "parameters": {
@@ -114,8 +114,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.46.1.21595",
-              "templateHash": "12104697858728144500"
+              "version": "0.43.8.12551",
+              "templateHash": "2391016412010495697"
             }
           },
           "parameters": {
@@ -154,17 +154,17 @@
             }
           },
           "variables": {
-            "contributorRoleId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
-            "rbacAdminRoleId": "f58310d9-a9f6-439a-9e8d-f62e7b41a168",
-            "desktopVirtUserRoleId": "1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63",
-            "vmUserLoginRoleId": "fb879df8-f326-4884-b1cf-06f3ad86be52",
-            "smbShareContribRoleId": "0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb",
-            "allowedRoles": "[format('{{{0}, {1}, {2}}}', variables('desktopVirtUserRoleId'), variables('vmUserLoginRoleId'), variables('smbShareContribRoleId'))]"
+            "contributorRole": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+            "rbacAdminRole": "f58310d9-a9f6-439a-9e8d-f62e7b41a168",
+            "desktopVirtUserRole": "1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63",
+            "vmUserLoginRole": "fb879df8-f326-4884-b1cf-06f3ad86be52",
+            "smbShareContribRole": "0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb",
+            "allowedRoles": "[format('{{{0}, {1}, {2}}}', variables('desktopVirtUserRole'), variables('vmUserLoginRole'), variables('smbShareContribRole'))]"
           },
           "resources": [
             {
               "type": "Microsoft.Storage/storageAccounts/fileServices/shares",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2025-01-01",
               "name": "[format('{0}/{1}/{2}', parameters('fslogixStorageAccount'), 'default', 'profiles')]",
               "properties": {
                 "shareQuota": 100,
@@ -176,7 +176,7 @@
             },
             {
               "type": "Microsoft.Storage/storageAccounts/fileServices",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2025-01-01",
               "name": "[format('{0}/{1}', parameters('fslogixStorageAccount'), 'default')]",
               "dependsOn": [
                 "[resourceId('Microsoft.Storage/storageAccounts', parameters('fslogixStorageAccount'))]"
@@ -184,7 +184,7 @@
             },
             {
               "type": "Microsoft.Storage/storageAccounts",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2025-01-01",
               "name": "[parameters('fslogixStorageAccount')]",
               "location": "[parameters('location')]",
               "sku": {
@@ -202,28 +202,28 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "name": "[guid(resourceGroup().id, parameters('principalId'), variables('contributorRoleId'))]",
+              "name": "[guid(resourceGroup().id, parameters('principalId'), variables('contributorRole'))]",
               "properties": {
                 "principalId": "[parameters('principalId')]",
                 "principalType": "ServicePrincipal",
-                "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('contributorRoleId'))]"
+                "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('contributorRole'))]"
               }
             },
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "name": "[guid(resourceGroup().id, parameters('principalId'), variables('rbacAdminRoleId'))]",
+              "name": "[guid(resourceGroup().id, parameters('principalId'), variables('rbacAdminRole'))]",
               "properties": {
                 "principalId": "[parameters('principalId')]",
                 "principalType": "ServicePrincipal",
-                "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('rbacAdminRoleId'))]",
+                "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('rbacAdminRole'))]",
                 "conditionVersion": "2.0",
                 "condition": "[format('((!(ActionMatches{{''Microsoft.Authorization/roleAssignments/write''}})) OR (@Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {0})) AND ((!(ActionMatches{{''Microsoft.Authorization/roleAssignments/delete''}})) OR (@Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {1}))', variables('allowedRoles'), variables('allowedRoles'))]"
               }
             },
             {
               "type": "Microsoft.Compute/galleries",
-              "apiVersion": "2023-07-03",
+              "apiVersion": "2025-03-03",
               "name": "[parameters('galleryName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -232,7 +232,7 @@
             },
             {
               "type": "Microsoft.Compute/galleries/images",
-              "apiVersion": "2023-07-03",
+              "apiVersion": "2025-03-03",
               "name": "[format('{0}/{1}', parameters('galleryName'), parameters('imageDefinitionName'))]",
               "location": "[parameters('location')]",
               "properties": {
